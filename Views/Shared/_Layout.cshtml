@@ -40,6 +40,13 @@
                             </li>
                         }
 
+                        @if (userRole == "Покупатель")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="OrderHistory" asp-action="Index">История заказов</a>
+                            </li>
+                        }
+
                         @if (Context.Session.GetString("UserRole") == "Менеджер" || Context.Session.GetString("UserRole") == "Продавец")
                         {
                             <li class="nav-item">

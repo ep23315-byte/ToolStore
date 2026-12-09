@@ -1,4 +1,13 @@
-﻿<!DOCTYPE html>
+@{
+    var userRole = Context.Session.GetString("UserRole");
+    var displayName = Context.Session.GetString("UserName")?.TrimEnd() ?? "";
+    var roleSuffix = $" ({userRole})";
+    if (userRole != null && displayName.EndsWith(roleSuffix, StringComparison.OrdinalIgnoreCase))
+    {
+        displayName = displayName[..^roleSuffix.Length];
+    }
+}
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="utf-8" />
@@ -11,14 +20,14 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
+        <nav class="navbar navbar-expand-xl navbar-light border-bottom">
+            <div class="container">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Магазин инструмента</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#storeNavigation" aria-controls="storeNavigation"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div id="storeNavigation" class="navbar-collapse collapse">
                     
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
@@ -63,7 +72,10 @@
                         else
                         {
                             <li class="nav-item">
-                                <span class="nav-link text-dark">Вы вошли: <strong>@Context.Session.GetString("UserName")</strong> (@Context.Session.GetString("UserRole"))</span>
+                                <span class="nav-link text-dark">
+                                    <strong>@displayName</strong>
+                                    <span class="badge rounded-pill bg-light text-dark border ms-1">@userRole</span>
+                                </span>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">Выйти</a>
@@ -76,14 +88,14 @@
         </nav>
     </header>
     <div class="container">
-        <main role="main" class="pb-3">
+        <main class="store-panel">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted mt-5">
+    <footer class="border-top store-footer text-muted">
         <div class="container py-3">
-            &copy; 2026 - Магазин инструмента (Курсовой проект)
+            &copy; 2026 Магазин инструментов
         </div>
     </footer>
     

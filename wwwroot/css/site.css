@@ -1,31 +1,49 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #eef2f5;
+  color: #233344;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+header .navbar { background: #fff; padding-block: .85rem; }
+.navbar .navbar-brand { color: #184858; font-size: 1.05rem; font-weight: 750; }
+.navbar .nav-link { border-radius: .45rem; }
+.navbar .nav-link:hover, .navbar .nav-link:focus-visible { background: #eef4f6; }
+
+.store-panel {
+  margin-block: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #dce4eb;
+  border-radius: .85rem;
+  box-shadow: 0 3px 14px #2333440d;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.store-panel h1, .store-panel h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 700;
 }
+
+.store-panel .table { --bs-table-striped-bg: #f7f9fb; vertical-align: middle; }
+.store-panel .table th { background: #eaf0f4; color: #233344; }
+.store-panel .table > :not(caption) > * > * { padding: .65rem .75rem; }
+.store-panel .form-control, .store-panel .form-select { border-color: #b6c4cf; }
+.store-panel .form-control:focus, .store-panel .form-select:focus {
+  border-color: #39798c;
+  box-shadow: 0 0 0 .2rem #39798c29;
+}
+
+.store-panel .btn { border-radius: .45rem; margin-block: .1rem; }
+.store-panel .btn-primary {
+  --bs-btn-bg: #215e70;
+  --bs-btn-border-color: #215e70;
+  --bs-btn-hover-bg: #194b59;
+  --bs-btn-hover-border-color: #194b59;
+  --bs-btn-active-bg: #153f4c;
+  --bs-btn-active-border-color: #153f4c;
+}
+
+.store-footer { margin-top: auto; font-size: .9rem; }

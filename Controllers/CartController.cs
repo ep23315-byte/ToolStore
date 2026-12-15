@@ -17,7 +17,6 @@ namespace ToolStore.Controllers
             _context = context;
         }
 
-        // Вспомогательный метод для получения корзины из сессии
         private List<CartItem> GetCart()
         {
             var cartJson = HttpContext.Session.GetString("Cart");
@@ -29,7 +28,6 @@ namespace ToolStore.Controllers
             HttpContext.Session.SetString("Cart", JsonSerializer.Serialize(cart));
         }
 
-        // GET: /Cart
         public async Task<IActionResult> Index()
         {
             var cart = GetCart();
@@ -45,7 +43,6 @@ namespace ToolStore.Controllers
             return View(cartView);
         }
 
-        // POST: /Cart/Add/5
         [HttpPost]
         public IActionResult Add(int id)
         {
@@ -63,7 +60,6 @@ namespace ToolStore.Controllers
             return RedirectToAction("Index", "Tools");
         }
 
-        // POST: /Cart/Remove/5
         public IActionResult Remove(int id)
         {
             var cart = GetCart();
@@ -76,7 +72,6 @@ namespace ToolStore.Controllers
             return RedirectToAction("Index");
         }
 
-        // POST: /Cart/Checkout
         [HttpPost]
         public async Task<IActionResult> Checkout(string deliveryAddress, string phone)
         {
@@ -122,7 +117,7 @@ namespace ToolStore.Controllers
                     Quantity = item.Quantity
                 });
 
-                tool.QuantityInStock -= item.Quantity; // Списание
+                tool.QuantityInStock -= item.Quantity;
             }
             await _context.SaveChangesAsync();
 

@@ -135,6 +135,10 @@ namespace ToolStore.Controllers
             var manufacturer = await _context.Manufacturers.FindAsync(id);
             if (manufacturer != null)
             {
+                if (await _context.Tools.AnyAsync(tool => tool.ManufacturerId == manufacturer.Id))
+                {
+                    return RedirectToAction(nameof(Index));
+                }
                 _context.Manufacturers.Remove(manufacturer);
             }
 

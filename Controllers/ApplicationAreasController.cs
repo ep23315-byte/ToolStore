@@ -135,6 +135,10 @@ namespace ToolStore.Controllers
             var applicationarea = await _context.ApplicationAreas.FindAsync(id);
             if (applicationarea != null)
             {
+                if (await _context.Tools.AnyAsync(tool => tool.ApplicationAreaId == applicationarea.Id))
+                {
+                    return RedirectToAction(nameof(Index));
+                }
                 _context.ApplicationAreas.Remove(applicationarea);
             }
 

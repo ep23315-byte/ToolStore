@@ -137,6 +137,7 @@ namespace ToolStore.Controllers
             {
                 if (await _context.Tools.AnyAsync(tool => tool.ApplicationAreaId == applicationarea.Id))
                 {
+                    TempData["DeleteError"] = "Нельзя удалить область применения: она указана хотя бы у одного инструмента.";
                     return RedirectToAction(nameof(Index));
                 }
                 _context.ApplicationAreas.Remove(applicationarea);

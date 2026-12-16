@@ -81,10 +81,16 @@ namespace ToolStore.Controllers
             foreach (var item in cart)
             {
                 var tool = await _context.Tools.FindAsync(item.ToolId);
-                if (tool == null || tool.QuantityInStock < item.Quantity)
+                if (tool == null || tool.IsDeleted)
                 {
-                    TempData["Error"] = $"Недостаточно товара '{tool?.Name}' на складе!";
-                    return RedirectToAction("Index");
+                    TempData["Error"] = "Один из товаров в корзине больше недоступен. Удалите его, чтобы оформить заказ.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                if (tool.QuantityInStock < item.Quantity)
+                {
+                    TempData["Error"] = $"Недостаточно товара «{tool.Name}» на складе.";
+                    return RedirectToAction(nameof(Index));
                 }
             }
 

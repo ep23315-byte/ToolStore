@@ -137,6 +137,7 @@ namespace ToolStore.Controllers
             {
                 if (await _context.Tools.AnyAsync(tool => tool.ManufacturerId == manufacturer.Id))
                 {
+                    TempData["DeleteError"] = "Нельзя удалить производителя: он указан хотя бы у одного инструмента.";
                     return RedirectToAction(nameof(Index));
                 }
                 _context.Manufacturers.Remove(manufacturer);

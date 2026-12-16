@@ -6,6 +6,12 @@
 
 <h1>Области применения</h1>
 
+@if (TempData["DeleteError"] is string deleteError)
+{
+    <div class="alert alert-warning" role="alert">
+        @deleteError
+    </div>
+}
 <p>
     <a asp-action="Create" class="btn btn-primary">Добавить область</a>
 </p>
